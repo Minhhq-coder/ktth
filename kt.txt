@@ -1,0 +1,48 @@
+        QLNVEntities db = new QLNVEntities();
+        // hiển thị tất cả nhân viên
+        public List<Nhanvien> GetAllNhanViens()
+        {
+            return db.Nhanviens.ToList();
+        }
+        //thêm nhân viên
+        public IHttpActionResult Post(Nhanvien nv)
+        {
+            if (GetAllNhanViens().Any(x => x.MaNV == nv.MaNV))
+            {
+                return BadRequest();
+            }
+            db.Nhanviens.Add(nv);
+            db.SaveChanges();
+            return Ok();
+        }
+        //chỉnh sửa nhân viên
+        public IHttpActionResult Put(Nhanvien nv)
+        {
+            Nhanvien existingNV = db.Nhanviens.FirstOrDefault(z => z.MaNV == nv.MaNV);
+            if (existingNV == null)
+            {
+                return NotFound();
+            }
+            existingNV.HoTen = nv.HoTen;
+            existingNV.TrinhDo = nv.TrinhDo;
+            existingNV.Luong = nv.Luong;
+            db.SaveChanges();
+            return Ok();
+        }
+        // xóa nhân viên
+        public IHttpActionResult Delete(string ma)
+        {
+            Nhanvien nv = db.Nhanviens.FirstOrDefault(z => z.MaNV == ma);
+            if (nv == null)
+            {
+                return NotFound();
+            }
+            db.Nhanviens.Remove(nv);
+            db.SaveChanges();
+            return Ok();
+        }
+        //tìm kiếm nhân viên theo mã
+        public Nhanvien GetNhanVienByMa(string ma)
+        {
+            return db.Nhanviens.FirstOrDefault(z => z.MaNV == ma);
+        }
